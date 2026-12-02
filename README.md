@@ -14,8 +14,6 @@
 | 持久层 | JDBC + MySQL Connector/J 8.4.0 |
 | 数据库 | MySQL 8，库名 `campus` |
 
-> 本仓库已按老师要求清空旧版非合规实现，仅保留 JavaEE 8 合规代码。
-
 ## 功能
 
 - 用户注册、登录、个人中心（Session 会话）
@@ -42,7 +40,7 @@ src/main/webapp/
     jsp/                      登录、任务大厅、发布、详情、我的订单等页面
     WEB-INF/header.jspf       公共导航
     WEB-INF/web.xml           Servlet 4.0 部署描述文件
-    css/style.css             青绿色卡片风格样式
+    css/style.css             风格样式
 ```
 
 ## 本地运行
