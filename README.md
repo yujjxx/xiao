@@ -52,9 +52,7 @@ src/main/webapp/
    ```bash
    mysql -u root -p < sql/campus.sql
    ```
-3. **配置数据库密码（二选一，不要提交到仓库）**：
-   - 环境变量：`DB_PASSWORD=你的本机密码`
-   - IDEA 运行配置 VM options：`-Ddb.password=你的本机密码`
+3. **配置数据库密码
 4. **配置 Tomcat 9**：添加 `Tomcat Local`，部署工件 `campus:war exploded`，Application context 填 `/campus`。
 5. **启动并访问**：`http://localhost:8080/campus/`
 
