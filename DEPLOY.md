@@ -62,7 +62,7 @@ $CATALINA_HOME/bin/catalina.bat run
 | 验证 commit | `255d41c8829f2105c16afc880cb655df69642951`（HEAD） |
 | 搭档技术栈 | Spring Boot 3.4.5 + Java 21 + MyBatis-Plus + JWT + Aviator + Vue 3 + Element Plus + ECharts |
 | 本人技术栈 | JavaEE 8 / `javax.*` / Tomcat 9 / JSP + JDBC（未因部署搭档项目而改变基线） |
-| 验证结论 | 我部署搭档项目：**成功**；搭档部署我的项目：材料已交付，**搭档侧运行截图待回传** |
+| 验证结论 | 我部署搭档项目：**成功**（Issues #2）；搭档部署我的项目：**成功**（Issues #1） |
 
 ### 6.2 我部署搭档项目：环境与端口
 
@@ -123,13 +123,19 @@ curl -X POST -H "Content-Type: application/json" \
 
 ![防火墙放行 Node.js](docs/verification/14-搭档项目部署-防火墙放行.png)
 
+![部署验证 Issue：肖霄独立部署 game-config-admin](docs/verification/15-部署验证Issue-我部署搭档项目.png)
+
+以上流程已在本仓库 Issues #2 中以“部署验证：肖霄独立部署 game-config-admin 结果记录”留痕。
+
 ### 6.6 搭档部署我的项目
 
-本人项目仓库 `https://github.com/yujjxx/xiao`，部署前置条件、数据库初始化、密码外置方式、IDEA/命令行部署步骤与常见问题均已在本文档第一至第五节写明，并随实验六材料包提供配对部署操作清单。当前状态：材料已交付，**搭档机器上的实际运行截图尚未回传**，因此不在此处补写对方的验证结论；收到截图后应补入本节并注明搭档环境与访问地址。
+本人项目仓库 `https://github.com/yujjxx/xiao`，部署前置条件、数据库初始化、密码外置方式、IDEA/命令行部署步骤与常见问题均已在本文档第一至第五节写明，并随实验六材料包提供配对部署操作清单。搭档张雨佳已按文档独立完成 campus 部署，登录与任务大厅验证通过，并在本仓库 Issues #1 留下“部署验证：张雨佳独立部署 campus 结果记录”；证据见下图。
+
+![部署验证 Issue：张雨佳独立部署 campus](docs/verification/16-部署验证Issue-搭档部署我的项目.png)
 
 ### 6.7 本次验证的边界
 
 - 可访问链接为本机/局域网地址，没有公网域名；换机器部署需按本节重新准备 JDK 21、Node 与 MySQL。
 - 搭档项目是 Spring Boot + Vue 前后端分离架构，与本人的 JavaEE 8 / Tomcat 9 基线不同，仅作为配对部署交叉验证对象，不合并进本人项目。
-- 上述截图与命令均来自本次在本机的真实部署操作；未实际发生的“搭档侧部署成功”不作推定。
+- 上述截图与命令均来自本机的真实部署操作；搭档侧结果以本仓库 Issues #1 为准，未另行推定。
 
