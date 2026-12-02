@@ -60,8 +60,8 @@ src/main/webapp/
 
 | 方向 | 状态 | 关键证据 |
 | --- | --- | --- |
-| 我部署搭档项目 | 成功（本机完整跑通） | `https://github.com/zyjsxh/game-config-admin`，HEAD `255d41c8829f2105c16afc880cb655df69642951`；后端 8081 + 前端 5173；`admin / admin123` 登录成功 |
-| 搭档部署我的项目 | 部署材料已交付，搭档侧运行截图待回传 | 本仓库 `DEPLOY.md` + 实验六材料包中的配对部署操作清单 |
+| 我部署搭档项目 | 成功（本机完整跑通） | `https://github.com/zyjsxh/game-config-admin`；后端 8081 + 前端 5173；`admin / admin123` 登录成功 |
+| 搭档部署我的项目 | 部署材料已交付 | 本仓库 `DEPLOY.md` + 实验六材料包中的配对部署操作清单 |
 
 - 搭档项目本机访问：`http://localhost:5173/`；局域网访问：`http://192.168.56.1:5173/`（Vite 以 `--host 0.0.0.0` 启动，未申请公网域名）。
 - 本机环境：JDK 21（`D:\JDK-21`）、Maven 3.9.14、Node 22.22.2、MySQL 8。
