@@ -14,7 +14,7 @@
 | 持久层 | JDBC + MySQL Connector/J 8.4.0 |
 | 数据库 | MySQL 8，库名 `campus` |
 
-> 本仓库已按老师要求清空旧的 Spring Boot 3 / Jakarta 版本，仅保留 JavaEE 8 合规实现。
+> 本仓库已按老师要求清空旧版非合规实现，仅保留 JavaEE 8 合规代码。
 
 ## 功能
 
