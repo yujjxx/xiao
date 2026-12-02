@@ -1,0 +1,41 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%
+    String _uri = request.getRequestURI();
+    String _nav = "";
+    if (_uri.contains("task-publish")) _nav = "publish";
+    else if (_uri.contains("task-list")) _nav = "hall";
+    else if (_uri.contains("my-task") || _uri.contains("order-list")) _nav = "order";
+    else if (_uri.contains("contact")) _nav = "contact";
+    request.setAttribute("_nav", _nav);
+%>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${param.title != null ? param.title : '校园跑腿系统'}</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-inner">
+        <a class="brand" href="${pageContext.request.contextPath}/index.jsp">校园跑腿</a>
+        <div class="nav-links">
+            <a href="${pageContext.request.contextPath}/task?action=publishPage" class="${_nav=='publish' ? 'active' : ''}">发布任务</a>
+            <a href="${pageContext.request.contextPath}/task?action=list" class="${_nav=='hall' ? 'active' : ''}">任务大厅</a>
+            <a href="${pageContext.request.contextPath}/task?action=myPublished" class="${_nav=='order' ? 'active' : ''}">我的订单</a>
+            <a href="${pageContext.request.contextPath}/contact.jsp" class="${_nav=='contact' ? 'active' : ''}">联系我们</a>
+        </div>
+        <div class="user-info">
+            <c:if test="${not empty loginUser}">
+                <span class="chip-user">👤 ${loginUser.nickname}</span>
+                <span>¥ ${loginUser.balance}</span>
+                <a href="${pageContext.request.contextPath}/user?action=logout">退出</a>
+            </c:if>
+            <c:if test="${empty loginUser}">
+                <a href="${pageContext.request.contextPath}/user">登录 / 注册</a>
+            </c:if>
+        </div>
+    </div>
+</nav>
