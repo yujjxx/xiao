@@ -54,10 +54,82 @@ $CATALINA_HOME/bin/catalina.bat run
 
 ## 六、配对部署验证
 
-当前状态：**待补**。需在搭档环境按上述步骤独立部署，并记录：
+### 6.1 验证对象与结论
 
-1. 搭档仓库地址与 commit 哈希
-2. 外部可访问的部署链接
-3. 首页、任务大厅、结算页截图
-4. 双方互相检查后的问题记录
+| 项目 | 内容 |
+| --- | --- |
+| 搭档仓库 | `https://github.com/zyjsxh/game-config-admin` |
+| 验证 commit | `255d41c8829f2105c16afc880cb655df69642951`（HEAD） |
+| 搭档技术栈 | Spring Boot 3.4.5 + Java 21 + MyBatis-Plus + JWT + Aviator + Vue 3 + Element Plus + ECharts |
+| 本人技术栈 | JavaEE 8 / `javax.*` / Tomcat 9 / JSP + JDBC（未因部署搭档项目而改变基线） |
+| 验证结论 | 我部署搭档项目：**成功**；搭档部署我的项目：材料已交付，**搭档侧运行截图待回传** |
+
+### 6.2 我部署搭档项目：环境与端口
+
+| 项目 | 本机实际值 | 验证方式 |
+| --- | --- | --- |
+| 操作系统 | Windows 11 | 系统属性 |
+| JDK | Oracle JDK 21.0.12.1（`D:\JDK-21`） | `java -version` |
+| Maven | 3.9.14 | `mvn -v` |
+| Node / npm | Node 22.22.2 / npm 10.9.7 | `node -v`、`npm -v` |
+| MySQL | 8.0.37（3306） | `select version()` |
+| 后端端口 | 8081（避开本人 Tomcat 占用的 8080） | `netstat -ano`、启动日志 |
+| 前端端口 | 5173 | `netstat -ano`、Vite 输出 |
+
+访问地址：本机 `http://localhost:5173/`；局域网 `http://192.168.56.1:5173/`（`npm run dev -- --host 0.0.0.0`，未申请公网域名）。
+
+### 6.3 实际卡点与处理记录
+
+| 预判 / 实际卡点 | 处理方式 |
+| --- | --- |
+| 系统 `JAVA_HOME` 指向失效的 `D:\jdkk`，Maven 报 JAVA_HOME 错误 | 临时设置 `JAVA_HOME=D:\JDK-21` 后 `mvn -DskipTests package` 通过 |
+| 搭档默认数据库密码 `12345678` 与本机 MySQL 密码 `123456` 不一致 | 导入 `db/schema.sql`、`db/data.sql` 后把 `application.yml` 中 password 改为本机密码，HikariPool 正常连接 `game_config` |
+| 8080 被本人项目 Tomcat 9 占用 | 后端改为 `server.port=8081`，同时把 `frontend/vite.config.js` 中 `/api` 代理 target 改为 `http://localhost:8081` |
+| Windows 防火墙拦截 Node.js | 弹出提示时选择“允许专用网络和公用网络”，`http://localhost:5173/` 正常访问 |
+
+### 6.4 关键命令
+
+```bash
+# 1. 初始化数据库（密码按本机实际修改）
+mysql -uroot -p123456 --default-character-set=utf8mb4 < backend/src/main/resources/db/schema.sql
+mysql -uroot -p123456 --default-character-set=utf8mb4 < backend/src/main/resources/db/data.sql
+
+# 2. 修改 backend/src/main/resources/application.yml：server.port=8081，password=本机密码
+#    修改 frontend/vite.config.js：/api 代理 target=http://localhost:8081
+
+# 3. 编译并启动后端（需 JDK 21）
+export JAVA_HOME=/d/JDK-21
+cd backend && mvn -q -DskipTests package
+java -jar target/game-config-backend-1.0.0.jar --server.port=8081
+
+# 4. 启动前端并验证
+cd frontend && npm install && npm run dev -- --host 0.0.0.0
+curl -X POST -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin123"}' \
+  http://localhost:8081/api/auth/login
+```
+
+登录接口返回 `{"code":0,"message":"success",...}` 与 JWT；后端日志出现 `Tomcat started on port 8081`、`Started GameConfigApplication`，HikariPool 成功连接 `game_config` 库。
+
+### 6.5 功能验证与截图
+
+用 `admin / admin123` 登录前端后：仪表盘显示 4 个游戏角色、7 个属性字典、7 条成长曲线、4 条公式定义，ECharts 趋势图正常渲染；角色管理页显示 4 条示例角色（圣歌辅助、鹰眼射手、烈焰法师、晨曦骑士），数值预览、导出 JSON、配置成长、版本、删除等操作按钮均可用，说明前后端接口联通正常。
+
+![搭档项目登录页](docs/verification/13-搭档项目部署-登录页.png)
+
+![搭档项目仪表盘](docs/verification/11-搭档项目部署-仪表盘.png)
+
+![搭档项目角色管理](docs/verification/12-搭档项目部署-角色管理.png)
+
+![防火墙放行 Node.js](docs/verification/14-搭档项目部署-防火墙放行.png)
+
+### 6.6 搭档部署我的项目
+
+本人项目仓库 `https://github.com/yujjxx/xiao`，部署前置条件、数据库初始化、密码外置方式、IDEA/命令行部署步骤与常见问题均已在本文档第一至第五节写明，并随实验六材料包提供配对部署操作清单。当前状态：材料已交付，**搭档机器上的实际运行截图尚未回传**，因此不在此处补写对方的验证结论；收到截图后应补入本节并注明搭档环境与访问地址。
+
+### 6.7 本次验证的边界
+
+- 可访问链接为本机/局域网地址，没有公网域名；换机器部署需按本节重新准备 JDK 21、Node 与 MySQL。
+- 搭档项目是 Spring Boot + Vue 前后端分离架构，与本人的 JavaEE 8 / Tomcat 9 基线不同，仅作为配对部署交叉验证对象，不合并进本人项目。
+- 上述截图与命令均来自本次在本机的真实部署操作；未实际发生的“搭档侧部署成功”不作推定。
 

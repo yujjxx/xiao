@@ -62,5 +62,13 @@ src/main/webapp/
 
 ## 配对部署验证
 
-当前状态：**待补**。需要在搭档机器（或外部网络环境）按 `DEPLOY.md` 部署后，补充可访问链接与截图。
+| 方向 | 状态 | 关键证据 |
+| --- | --- | --- |
+| 我部署搭档项目 | 成功（本机完整跑通） | `https://github.com/zyjsxh/game-config-admin`，HEAD `255d41c8829f2105c16afc880cb655df69642951`；后端 8081 + 前端 5173；`admin / admin123` 登录成功 |
+| 搭档部署我的项目 | 部署材料已交付，搭档侧运行截图待回传 | 本仓库 `DEPLOY.md` + 实验六材料包中的配对部署操作清单 |
+
+- 搭档项目本机访问：`http://localhost:5173/`；局域网访问：`http://192.168.56.1:5173/`（Vite 以 `--host 0.0.0.0` 启动，未申请公网域名）。
+- 本机环境：JDK 21（`D:\JDK-21`）、Maven 3.9.14、Node 22.22.2、MySQL 8。
+- 实际卡点：8080 被本人 Tomcat 占用 → 后端改 8081 并同步 Vite 代理；MySQL 默认密码不一致 → 改 `application.yml`；Java `JAVA_HOME` 失效 → 临时指定 JDK 21；Windows 防火墙 → 放行 Node.js。
+- 验证记录、命令与截图见 [DEPLOY.md 第六节](DEPLOY.md#六配对部署验证)，截图文件位于 `docs/verification/`。
 
