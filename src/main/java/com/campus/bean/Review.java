@@ -36,3 +36,4 @@ public class Review {
     public String getRevieweeName() { return revieweeName; }
     public void setRevieweeName(String revieweeName) { this.revieweeName = revieweeName; }
 }
+

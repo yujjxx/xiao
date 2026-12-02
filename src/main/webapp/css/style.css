@@ -347,3 +347,4 @@ footer { text-align: center; padding: 26px 10px 34px; color: var(--muted); font-
     .navbar .nav-links { gap: 14px; margin-right: 10px; }
     .navbar .user-info .chip-user { display: none; }
 }
+

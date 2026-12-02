@@ -29,3 +29,4 @@ public class ContactServlet extends HttpServlet {
         req.getRequestDispatcher("/contact.jsp").forward(req, resp);
     }
 }
+

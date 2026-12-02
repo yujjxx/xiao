@@ -49,3 +49,4 @@ public class Task {
     public String getTakerName() { return takerName; }
     public void setTakerName(String takerName) { this.takerName = takerName; }
 }
+

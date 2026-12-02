@@ -40,3 +40,4 @@ public class OrderInfo {
     public String getTakerName() { return takerName; }
     public void setTakerName(String takerName) { this.takerName = takerName; }
 }
+
