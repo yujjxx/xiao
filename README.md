@@ -14,6 +14,11 @@
 | 持久层 | JDBC + MySQL Connector/J 8.4.0 |
 | 数据库 | MySQL 8，库名 `campus` |
 
+## 仓库内容说明
+
+- **我的项目（本人原创）**：仓库根目录的 `pom.xml`、`src/`、`sql/`、`DEPLOY.md`、本文档等，技术栈为 JavaEE 8 / Tomcat 9 / JSP / JDBC。
+- **搭档的项目（非本人原创）**：`partner-game-config-admin/` 目录，来源 https://github.com/zyjsxh/game-config-admin ，Spring Boot 3 + Vue 3 前后端分离架构。仅用于配对部署验证，已按本机环境做端口与数据库密码适配；说明见 `partner-game-config-admin/README-搭档项目说明.md`。
+
 ## 功能
 
 - 用户注册、登录、个人中心（Session 会话）

@@ -58,7 +58,7 @@ $CATALINA_HOME/bin/catalina.bat run
 
 | 项目 | 内容 |
 | --- | --- |
-| 搭档仓库 | `https://github.com/zyjsxh/game-config-admin` |
+| 搭档仓库 | `https://github.com/zyjsxh/game-config-admin`（源码副本已作为“搭档的项目”收入本仓库 `partner-game-config-admin/`） |
 | 验证 commit | `255d41c8829f2105c16afc880cb655df69642951`（HEAD） |
 | 搭档技术栈 | Spring Boot 3.4.5 + Java 21 + MyBatis-Plus + JWT + Aviator + Vue 3 + Element Plus + ECharts |
 | 本人技术栈 | JavaEE 8 / `javax.*` / Tomcat 9 / JSP + JDBC（未因部署搭档项目而改变基线） |
