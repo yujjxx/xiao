@@ -339,6 +339,22 @@ footer { text-align: center; padding: 26px 10px 34px; color: var(--muted); font-
 .contact-info .ci-ico { font-size: 20px; font-weight: 600; }
 .faq summary { font-weight: 600; }
 
+
+/* ---------- 任务详情 ---------- */
+.detail-card { max-width: 780px; background: var(--card, #fff); border-radius: 16px; padding: 32px 36px; box-shadow: 0 10px 30px rgba(31,94,89,.08); }
+.detail-card h2 { font-size: 26px; margin: 0 0 16px; color: var(--ink, #1d2b2a); }
+.detail-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.reward-lg { font-size: 24px; font-weight: 700; color: var(--primary, #3f9e93); }
+.detail-info { border-top: 1px solid var(--line, #e8eeec); border-bottom: 1px solid var(--line, #e8eeec); padding: 16px 0; }
+.detail-info p { margin: 8px 0; font-size: 14px; color: #3a4a48; line-height: 1.6; }
+.detail-info strong { color: var(--ink, #1d2b2a); }
+.detail-desc { margin-top: 18px; background: #f6faf9; border-radius: 12px; padding: 16px 18px; font-size: 14px; line-height: 1.7; color: #3a4a48; }
+.detail-desc strong { display: block; margin-bottom: 6px; color: var(--ink, #1d2b2a); }
+.detail-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.order-info { flex-basis: 100%; background: #fff8ec; border: 1px solid #f0dcb8; border-radius: 12px; padding: 16px 18px; margin-top: 10px; }
+.order-info h4 { margin: 0 0 10px; font-size: 16px; color: #8a6a2f; }
+.order-info p { margin: 0 0 10px; font-size: 14px; }
+
 /* ---------- 响应式 ---------- */
 @media (max-width: 900px) {
     .hall-layout, .publish-layout, .order-layout, .contact-grid { grid-template-columns: 1fr; }

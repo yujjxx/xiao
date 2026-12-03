@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ include file="/WEB-INF/header.jspf" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <title>任务详情 - 校园跑腿</title>
 <div class="container">
     <c:if test="${not empty msg}">
@@ -21,7 +22,7 @@
                 <p><strong>任务类型：</strong>${task.taskType}</p>
                 <p><strong>任务地点：</strong>${task.location}</p>
                 <p><strong>发布人：</strong>${task.publisherName}（ID: ${task.publisherId}）</p>
-                <p><strong>发布时间：</strong>${task.publishTime}</p>
+                <p><strong>发布时间：</strong>${fn:replace(task.createTime, 'T', ' ')}</p>
                 <c:if test="${not empty task.takerName}">
                     <p><strong>接单人：</strong>${task.takerName}（ID: ${task.takerId}）</p>
                 </c:if>
@@ -82,7 +83,7 @@
         </div>
     </c:if>
 </div>
-<footer>© 2026 校园跑腿系统 · JavaEE 课程设计</footer>
+<footer>© 2026 昆明学院跑腿平台</footer>
 </body>
 </html>
 

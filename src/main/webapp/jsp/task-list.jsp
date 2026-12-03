@@ -144,7 +144,7 @@
     bind('reward', function (v) { rewardKey = v; });
 })();
 </script>
-<footer>© 2026 校园跑腿系统 · JavaEE 课程设计</footer>
+<footer>© 2026 昆明学院跑腿平台</footer>
 </body>
 </html>
 

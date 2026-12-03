@@ -62,7 +62,7 @@
         <details><summary>遇到问题怎么办？</summary><p>可通过本页留言表单或客服邮箱联系我们，服务时间内会尽快回复。</p></details>
     </div>
 </div>
-<footer>© 2026 校园跑腿系统 · JavaEE 课程设计</footer>
+<footer>© 2026 昆明学院跑腿平台</footer>
 </body>
 </html>
 
